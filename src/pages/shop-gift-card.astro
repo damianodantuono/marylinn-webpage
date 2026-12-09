@@ -28,11 +28,11 @@ const products = await getProducts();
         <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
             <article class="overflow-hidden rounded-3xl border border-[#AF5A72]/25 bg-[#FFFFFF]">
-              <div class="relative flex aspect-[1.1] items-end overflow-hidden bg-[linear-gradient(145deg,#F8F3EF_0%,#EFE9E8_100%)] p-5" role="img" aria-label={product.imageAlt?.trim() || product.name}>
+              <div class="relative flex aspect-[1.1] items-center justify-center overflow-hidden bg-[linear-gradient(145deg,#F8F3EF_0%,#EFE9E8_100%)]">
                 {product.image ? (
-                  <img class="absolute inset-0 h-full w-full object-cover" src={product.image} alt={product.imageAlt?.trim() || product.name} loading="lazy" />
+                  <img class="absolute inset-0 h-full w-full object-cover" src={product.image} alt={product.imageAlt?.trim() || product.name} loading="lazy" decoding="async" />
                 ) : (
-                  <span class="relative rounded-full bg-[#FFFFFF]/85 px-4 py-2 text-xs">Immagine prodotto in aggiornamento</span>
+                  <img class="w-20 opacity-30" src="/images/brand/monogramma.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
                 )}
               </div>
               <div class="p-6">

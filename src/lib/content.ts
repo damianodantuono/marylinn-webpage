@@ -54,3 +54,10 @@ export function getWhatsAppUrl(
   if (!phone) return undefined;
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
+
+/** Le chiavi Web3Forms sono UUID: un valore diverso (es. "abc") non può funzionare. */
+export function hasValidFormKey(studio: Awaited<ReturnType<typeof getStudio>>): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+    studio.contact.web3FormsAccessKey?.trim() ?? "",
+  );
+}

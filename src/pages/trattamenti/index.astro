@@ -1,5 +1,6 @@
 ---
 import CtaConversionBlock from "@/components/CtaConversionBlock.astro";
+import TreatmentCard from "@/components/TreatmentCard.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getTreatments } from "@/lib/content";
 
@@ -20,47 +21,7 @@ const treatments = await getTreatments();
     </p>
     <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {treatments.map((service, index) => (
-        <a
-          class="group overflow-hidden rounded-3xl border border-[#AF5A72]/25 bg-white/60 transition-transform hover:-translate-y-1"
-          href={`/trattamenti/${service.slug}`}
-        >
-          <div
-            class:list={[
-              "relative flex aspect-[1.5] items-end overflow-hidden p-5",
-              index % 3 === 0
-                ? "bg-[linear-gradient(145deg,#F8F3EF_0%,#EFE9E8_60%,#D9C3B9_100%)]"
-                : index % 3 === 1
-                  ? "bg-[linear-gradient(145deg,#F9F5F1_0%,#EFE9E8_100%)]"
-                  : "bg-[linear-gradient(145deg,#F5E7E1_0%,#AF5A72_100%)]",
-            ]}
-            role="img"
-            aria-label={service.imageAlt?.trim() || service.name}
-          >
-            {service.image ? (
-              <img class="absolute inset-0 h-full w-full object-cover" src={service.image} alt={service.imageAlt?.trim() || service.name} loading="lazy" />
-            ) : (
-              <>
-                <img
-                  class="pointer-events-none absolute right-4 top-4 h-10 w-auto opacity-50"
-                  src="/images/brand/monogramma.png"
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                />
-                <span class="relative rounded-full bg-[#FFFFFF]/85 px-4 py-2 text-xs">{service.placeholderLabel?.trim() || service.name}</span>
-              </>
-            )}
-          </div>
-          <div class="p-6">
-            <h2 class="font-display text-2xl group-hover:text-[#AF5A72]">{service.name}</h2>
-            {service.shortDescription?.trim() && (
-              <p class="mt-2 text-sm leading-6 text-[#49273C]">{service.shortDescription}</p>
-            )}
-            <span class="mt-5 inline-block text-xs font-semibold uppercase tracking-wide text-[#AF5A72]">
-              Scopri il trattamento <span aria-hidden="true">→</span>
-            </span>
-          </div>
-        </a>
+        <TreatmentCard service={service} index={index} heading="h2" linkLabel="Scopri il trattamento" />
       ))}
     </div>
   </section>

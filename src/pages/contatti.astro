@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getCourses, getStudio, getTreatments, getWhatsAppUrl } from "@/lib/content";
+import { getCourses, getStudio, getTreatments, getWhatsAppUrl, hasValidFormKey } from "@/lib/content";
 
 const site = await getStudio();
 const treatments = await getTreatments();
@@ -99,6 +99,7 @@ const whatsappUrl = getWhatsAppUrl(
     </div>
   </section>
 
+  {hasValidFormKey(site) && (
   <section class="mx-auto max-w-4xl px-5 py-24 sm:px-8 md:py-32" aria-labelledby="contact-form-title">
     <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#AF5A72]">Ricontatto</p>
     <h2 id="contact-form-title" class="mt-3 font-display text-4xl">Preferisci essere ricontattata?</h2>
@@ -106,16 +107,10 @@ const whatsappUrl = getWhatsAppUrl(
       Compila il modulo con i tuoi recapiti e il servizio di interesse. I dati saranno usati per rispondere alla tua richiesta.
     </p>
 
-    {!site.contact.web3FormsAccessKey && (
-      <p class="mt-6 rounded-2xl border border-[#AF5A72]/40 bg-[#EFE9E8] p-5 text-sm leading-6 text-[#49273C]" role="status">
-        Il modulo è in configurazione e non invia ancora i dati. Sarà attivato dopo l'inserimento della chiave Web3Forms nelle impostazioni dello studio.
-      </p>
-    )}
-
     <form class="mt-7 space-y-5" action="https://api.web3forms.com/submit" method="POST" data-contact-form data-courses={JSON.stringify(courseTitles)}>
       <input type="hidden" name="access_key" value={site.contact.web3FormsAccessKey} />
       <input type="hidden" name="subject" value={`Richiesta dal sito ${site.brand.displayName}`} />
-      <fieldset class="grid gap-5 sm:grid-cols-2" disabled={!site.contact.web3FormsAccessKey}>
+      <fieldset class="grid gap-5 sm:grid-cols-2">
         <legend class="sr-only">I tuoi recapiti</legend>
         <label class="block text-sm font-medium">
           Nome
@@ -151,7 +146,6 @@ const whatsappUrl = getWhatsAppUrl(
       <button
         class="rounded-full bg-[#292F3F] px-6 py-4 text-sm font-semibold text-white transition-colors enabled:hover:bg-[#49273C] disabled:cursor-not-allowed disabled:opacity-50"
         type="submit"
-        disabled={!site.contact.web3FormsAccessKey}
       >
         Invia la richiesta
       </button>
@@ -160,6 +154,7 @@ const whatsappUrl = getWhatsAppUrl(
       </p>
     </form>
   </section>
+  )}
 </BaseLayout>
 
 <script>

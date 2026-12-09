@@ -5,13 +5,15 @@ const site = await getStudio();
 const whatsappUrl = getWhatsAppUrl(site);
 ---
 
-<footer class="bg-[#49273C] text-white">
+<footer class="bg-mar-plum text-white">
   <div class="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
     <div class="lg:col-span-2">
       <a class="inline-block" href="/" aria-label={`${site.brand.displayName}, home`}>
         <img
           class="w-40"
           src="/images/brand/logo-light.png"
+          width="640"
+          height="385"
           alt={site.brand.displayName}
           loading="lazy"
         />
@@ -22,7 +24,7 @@ const whatsappUrl = getWhatsAppUrl(site);
     </div>
 
     <div>
-      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-[#B7C3DB]">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-mar-blue">
         Esplora
       </h2>
       <ul class="mt-4 space-y-3 text-sm text-white/70">
@@ -35,7 +37,7 @@ const whatsappUrl = getWhatsAppUrl(site);
     </div>
 
     <div>
-      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-[#B7C3DB]">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.18em] text-mar-blue">
         Contatti
       </h2>
       <address class="mt-4 space-y-3 text-sm not-italic leading-6 text-white/70">
@@ -61,8 +63,12 @@ const whatsappUrl = getWhatsAppUrl(site);
     </div>
   </div>
   <div class="border-t border-white/10">
-    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-white/45 sm:px-8 sm:flex-row sm:items-center sm:justify-between">
-      <p>© {new Date().getFullYear()} {site.brand.displayName}. Tutti i diritti riservati.</p>
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 pb-24 pt-5 text-xs text-white/45 sm:pb-5 sm:px-8 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {new Date().getFullYear()} {site.brand.displayName}.
+        {site.contact.vatNumber?.trim() && <> P.IVA {site.contact.vatNumber.trim()}.</>}
+        Tutti i diritti riservati.
+      </p>
       {site.contact.email && <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>}
     </div>
   </div>

@@ -3,6 +3,7 @@
   "name": "marylinn-webpage",
   "compatibility_date": "2026-11-23",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "not_found_handling": "404-page"
   }
 }

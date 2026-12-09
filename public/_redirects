@@ -1,0 +1,9 @@
+# Vecchi URL con maiuscole -> slug normalizzati (301)
+/trattamenti/Lentiggini /trattamenti/lentiggini/ 301
+/trattamenti/Lentiggini/ /trattamenti/lentiggini/ 301
+/trattamenti/Needling /trattamenti/needling/ 301
+/trattamenti/Needling/ /trattamenti/needling/ 301
+/trattamenti/Eyeliner-grafico /trattamenti/eyeliner-grafico/ 301
+/trattamenti/Eyeliner-grafico/ /trattamenti/eyeliner-grafico/ 301
+/trattamenti/Infracigliare /trattamenti/infracigliare/ 301
+/trattamenti/Infracigliare/ /trattamenti/infracigliare/ 301

@@ -1,0 +1,84 @@
+name: Optimize uploaded images
+
+# Ogni foto PNG/JPG caricata da Pages CMS viene convertita in WebP (max 2000 px),
+# l'originale viene rimosso e i riferimenti in src/content vengono aggiornati.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "public/images/uploads/*.png"
+      - "public/images/uploads/*.jpg"
+      - "public/images/uploads/*.jpeg"
+      - "public/images/uploads/*.PNG"
+      - "public/images/uploads/*.JPG"
+      - "public/images/uploads/*.JPEG"
+      - "public/images/uploads/**/*.png"
+      - "public/images/uploads/**/*.jpg"
+      - "public/images/uploads/**/*.jpeg"
+      - "public/images/uploads/**/*.PNG"
+      - "public/images/uploads/**/*.JPG"
+      - "public/images/uploads/**/*.JPEG"
+
+permissions:
+  contents: write
+
+# Un solo job alla volta per le ottimizzazioni (immagini e video committano entrambi su main).
+concurrency:
+  group: optimize-uploads
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install sharp (tool only, not a project dependency)
+        run: npm install --prefix "$RUNNER_TEMP/image-tools" sharp
+
+      - name: Convert uploaded images
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          SHARP_FROM: ${{ runner.temp }}/image-tools/package.json
+        run: |
+          set -euo pipefail
+
+          if [[ "$BEFORE_SHA" =~ ^0+$ ]]; then
+            mapfile -d '' -t changed_files < <(
+              git ls-tree -r --name-only -z "$GITHUB_SHA" -- public/images/uploads
+            )
+          else
+            mapfile -d '' -t changed_files < <(
+              git diff --name-only --diff-filter=AM -z "$BEFORE_SHA" "$GITHUB_SHA" -- public/images/uploads
+            )
+          fi
+
+          if (( ${#changed_files[@]} == 0 )); then
+            echo "Nessuna immagine da ottimizzare."
+            exit 0
+          fi
+
+          node scripts/optimize-images.mjs "${changed_files[@]}"
+
+      - name: Commit optimized images
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- public/images/uploads src/content
+          if git diff --cached --quiet; then
+            echo "Nessuna immagine da ottimizzare."
+            exit 0
+          fi
+          git commit -m "Optimize uploaded images"
+          git pull --rebase origin main
+          git push origin HEAD:main

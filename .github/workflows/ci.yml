@@ -1,0 +1,31 @@
+name: Build check
+
+# Verifica che il sito compili (schemi Zod + contenuti + Astro) a ogni push e PR.
+# Un commit da Pages CMS che rompe la build resta così visibile su GitHub.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build

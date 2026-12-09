@@ -9,9 +9,9 @@
     "preview": "astro preview"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "latest",
-    "astro": "latest",
-    "tailwindcss": "latest",
-    "typescript": "latest"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   }
 }

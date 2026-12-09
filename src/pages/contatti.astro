@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getStudio, getTreatments, getWhatsAppUrl } from "@/lib/content";
+import { getCourses, getStudio, getTreatments, getWhatsAppUrl } from "@/lib/content";
 
 const site = await getStudio();
 const treatments = await getTreatments();
+const courseTitles = Object.fromEntries((await getCourses()).map((course) => [course.slug, course.title]));
 const addressParts = [
   site.contact.address.street,
   site.contact.address.postalCode,
@@ -111,7 +112,7 @@ const whatsappUrl = getWhatsAppUrl(
       </p>
     )}
 
-    <form class="mt-7 space-y-5" action="https://api.web3forms.com/submit" method="POST">
+    <form class="mt-7 space-y-5" action="https://api.web3forms.com/submit" method="POST" data-contact-form data-courses={JSON.stringify(courseTitles)}>
       <input type="hidden" name="access_key" value={site.contact.web3FormsAccessKey} />
       <input type="hidden" name="subject" value={`Richiesta dal sito ${site.brand.displayName}`} />
       <fieldset class="grid gap-5 sm:grid-cols-2" disabled={!site.contact.web3FormsAccessKey}>
@@ -160,3 +161,20 @@ const whatsappUrl = getWhatsAppUrl(
     </form>
   </section>
 </BaseLayout>
+
+<script>
+  // /contatti?corso=<slug> (link dalla pagina Academy): preseleziona il servizio e il messaggio.
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  const courseSlug = new URLSearchParams(window.location.search).get("corso");
+
+  if (form && courseSlug) {
+    const courses: Record<string, string> = JSON.parse(form.dataset.courses ?? "{}");
+    const service = form.querySelector<HTMLSelectElement>('select[name="service"]');
+    const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+
+    if (service) service.value = "Formazione";
+    if (message && !message.value && courses[courseSlug]) {
+      message.value = `Ciao Marylin, vorrei ricevere informazioni sul corso "${courses[courseSlug]}".`;
+    }
+  }
+</script>

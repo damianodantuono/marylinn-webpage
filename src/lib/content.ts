@@ -18,6 +18,19 @@ export async function getGallery() {
   return entries.map(({ data }) => data).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 }
 
+export type GalleryItem = Awaited<ReturnType<typeof getGallery>>[number];
+
+/** Vero se l'elemento ha davvero un file multimediale da mostrare. */
+export function hasMedia(item: GalleryItem): boolean {
+  if (item.format === "video") return Boolean(item.videoSrc?.trim());
+  return Boolean(item.beforeSrc?.trim() || item.afterSrc?.trim());
+}
+
+/** Solo gli elementi della galleria con foto/video caricati (niente segnaposto). */
+export async function getPublishedGallery() {
+  return (await getGallery()).filter(hasMedia);
+}
+
 export async function getCourses() {
   const entries = await getCollection("courses");
   return entries.map(({ data }) => data).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));

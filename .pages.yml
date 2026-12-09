@@ -146,7 +146,14 @@ content:
     view:
       primary: name
     fields:
-      - { name: slug, label: Slug URL, type: string, required: true }
+      - name: slug
+        label: Slug URL
+        type: string
+        required: true
+        description: Solo lettere minuscole, numeri e trattini (es. sopracciglia-pelo-a-pelo). Non cambiarlo dopo la pubblicazione.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Usa solo lettere minuscole, numeri e trattini, senza spazi.
       - { name: order, label: Ordine, type: number }
       - { name: name, label: Nome trattamento, type: string, required: true }
       - { name: navLabel, label: Nome menu, type: string }
@@ -184,16 +191,14 @@ content:
       - { name: order, label: Ordine, type: number }
       - name: category
         label: Trattamento
-        type: select
+        type: reference
         required: true
+        description: Il trattamento a cui appartiene questo risultato.
         options:
-          values:
-            - { label: PMU, name: pmu }
-            - { label: Microblading, name: microblading }
-            - { label: Lentiggini, name: lentiggini }
-            - { label: Laminazione, name: laminazione }
-            - { label: Piercing, name: piercing }
-            - { label: Gemme dentali, name: gemme-dentali }
+          collection: treatments
+          value: '{slug}'
+          label: '{name}'
+          search: name
       - name: format
         label: Formato
         type: select
@@ -222,7 +227,14 @@ content:
     view:
       primary: title
     fields:
-      - { name: slug, label: Slug URL, type: string, required: true }
+      - name: slug
+        label: Slug URL
+        type: string
+        required: true
+        description: Solo lettere minuscole, numeri e trattini (es. sopracciglia-pelo-a-pelo). Non cambiarlo dopo la pubblicazione.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Usa solo lettere minuscole, numeri e trattini, senza spazi.
       - { name: order, label: Ordine, type: number }
       - { name: title, label: Titolo corso, type: string, required: true }
       - { name: description, label: Descrizione, type: text }
@@ -245,7 +257,14 @@ content:
     view:
       primary: name
     fields:
-      - { name: slug, label: Slug, type: string, required: true }
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        description: Solo lettere minuscole, numeri e trattini (es. sopracciglia-pelo-a-pelo). Non cambiarlo dopo la pubblicazione.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Usa solo lettere minuscole, numeri e trattini, senza spazi.
       - { name: order, label: Ordine, type: number }
       - { name: name, label: Nome prodotto, type: string, required: true }
       - { name: description, label: Descrizione, type: text }
@@ -266,7 +285,14 @@ content:
     view:
       primary: name
     fields:
-      - { name: slug, label: Slug, type: string, required: true }
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        description: Solo lettere minuscole, numeri e trattini (es. sopracciglia-pelo-a-pelo). Non cambiarlo dopo la pubblicazione.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Usa solo lettere minuscole, numeri e trattini, senza spazi.
       - { name: order, label: Ordine, type: number }
       - { name: name, label: Nome cliente, type: string, required: true }
       - { name: treatment, label: Trattamento, type: string }

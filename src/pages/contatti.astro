@@ -1,9 +1,13 @@
 ---
 import MapEmbed from "@/components/MapEmbed.astro";
+import JsonLd from "@/components/JsonLd.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { localBusinessJsonLd } from "@/lib/seo";
 import { getCourses, getStudio, getTreatments, getWhatsAppUrl, hasValidFormKey } from "@/lib/content";
 
 const site = await getStudio();
+const origin = (Astro.site ?? Astro.url).origin;
+const businessJsonLd = localBusinessJsonLd(site, origin, `${origin}/images/brand/og-default.jpg`);
 const treatments = await getTreatments();
 const courseTitles = Object.fromEntries((await getCourses()).map((course) => [course.slug, course.title]));
 const addressParts = [
@@ -22,6 +26,7 @@ const whatsappUrl = getWhatsAppUrl(
   title="Contatti e dove siamo"
   description="Contatta MAR STUDIO by Marylin Casà per informazioni e appuntamenti. Consulta la mappa e richiedi di essere ricontattata."
 >
+  <JsonLd slot="head" data={businessJsonLd} />
   <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28" aria-labelledby="location-title">
     <p class="text-xs font-semibold uppercase tracking-[0.22em] text-mar-rose-deep">Dove siamo</p>
     <h1 id="location-title" class="mt-3 font-display text-5xl sm:text-6xl">

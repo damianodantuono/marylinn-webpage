@@ -1,0 +1,32 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getStudio, getWhatsAppUrl } from "@/lib/content";
+
+const site = await getStudio();
+const whatsappUrl = getWhatsAppUrl(site, "Ciao Marylin, non ho trovato la pagina che cercavo sul sito.");
+---
+
+<BaseLayout title="Pagina non trovata" description="La pagina che cerchi non esiste o è stata spostata." noindex>
+  <section class="mx-auto max-w-3xl px-5 py-28 text-center sm:px-8 md:py-40">
+    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-mar-rose-deep">Errore 404</p>
+    <h1 class="mt-4 font-display text-5xl leading-tight sm:text-6xl">
+      Questa pagina <em class="font-normal">non esiste.</em>
+    </h1>
+    <p class="mx-auto mt-5 max-w-xl text-base leading-8 text-mar-plum">
+      Il link potrebbe essere scaduto o contenere un errore. Riparti dalla home o scopri i trattamenti.
+    </p>
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <a class="rounded-full bg-mar-ink px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-mar-plum" href="/">
+        Torna alla home
+      </a>
+      <a class="rounded-full border border-mar-ink/20 px-7 py-4 text-sm font-semibold transition-colors hover:bg-mar-stone" href="/trattamenti">
+        Scopri i trattamenti
+      </a>
+      {whatsappUrl && (
+        <a class="rounded-full border border-mar-ink/20 px-7 py-4 text-sm font-semibold transition-colors hover:bg-mar-stone" href={whatsappUrl} target="_blank" rel="noreferrer">
+          Scrivici su WhatsApp
+        </a>
+      )}
+    </div>
+  </section>
+</BaseLayout>

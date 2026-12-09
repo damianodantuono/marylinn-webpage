@@ -3,10 +3,14 @@ import AnimatedStats from "@/components/AnimatedStats.astro";
 import CtaConversionBlock from "@/components/CtaConversionBlock.astro";
 import MapEmbed from "@/components/MapEmbed.astro";
 import TreatmentCard from "@/components/TreatmentCard.astro";
+import JsonLd from "@/components/JsonLd.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { localBusinessJsonLd } from "@/lib/seo";
 import { getPublishedGallery, getReviews, getStudio, getTreatments } from "@/lib/content";
 
 const site = await getStudio();
+const origin = (Astro.site ?? Astro.url).origin;
+const businessJsonLd = localBusinessJsonLd(site, origin, `${origin}/images/brand/og-default.jpg`);
 const treatments = await getTreatments();
 const reviews = await getReviews();
 // Fino a 2 risultati fotografici pubblicati per la sezione "Risultati".
@@ -26,6 +30,7 @@ const heroTitleLead = heroTitleWords.join(" ");
   description={site.brand.description?.trim() || undefined}
   whatsappMessage="Ciao Marylin, vorrei prenotare una consulenza presso MAR STUDIO."
 >
+  <JsonLd slot="head" data={businessJsonLd} />
   <section class="relative isolate flex min-h-[100svh] overflow-hidden bg-mar-ink text-white" data-luxury-hero>
     {heroVideo ? (
       <video

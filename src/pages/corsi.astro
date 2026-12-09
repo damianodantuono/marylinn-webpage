@@ -13,14 +13,14 @@ const courses = await getCourses();
 >
   <section class="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 md:py-32 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
     <div>
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#AF5A72]">MAR STUDIO Academy</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-mar-rose-deep">MAR STUDIO Academy</p>
       <h1 class="mt-4 font-display text-5xl leading-tight sm:text-6xl">
         Formazione, con attenzione a <em class="font-normal">ogni passaggio.</em>
       </h1>
-      <p class="mt-5 max-w-2xl text-base leading-8 text-[#49273C]">
+      <p class="mt-5 max-w-2xl text-base leading-8 text-mar-plum">
         Percorsi dedicati a chi desidera avvicinarsi al settore beauty o approfondire le proprie competenze. Programma, calendario e modalità vengono condivisi prima di ogni iscrizione.
       </p>
-      <a class="mt-8 inline-flex rounded-full bg-[#292F3F] px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#49273C]" href="/contatti">
+      <a class="mt-8 inline-flex rounded-full bg-mar-ink px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-mar-plum" href="/contatti">
         Richiedi informazioni
       </a>
     </div>
@@ -29,32 +29,32 @@ const courses = await getCourses();
     </div>
   </section>
 
-  <section class="bg-[#EFE9E8] px-5 py-24 sm:px-8 md:py-32" aria-labelledby="courses-title">
+  <section class="bg-mar-stone px-5 py-24 sm:px-8 md:py-32" aria-labelledby="courses-title">
     <div class="mx-auto max-w-7xl">
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#AF5A72]">I percorsi</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-mar-rose-deep">I percorsi</p>
       <h2 id="courses-title" class="mt-3 font-display text-4xl sm:text-5xl">Scegli da dove iniziare.</h2>
       <div class="mt-8 grid gap-5 lg:grid-cols-2">
         {courses.map((course) => (
-          <article class="rounded-3xl border border-[#AF5A72]/25 bg-[#FFFFFF] p-6 sm:p-8">
+          <article class="card rounded-3xl bg-white p-6 sm:p-8">
             {course.status?.trim() && (
-              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-[#AF5A72]">{course.status}</p>
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-mar-rose-deep">{course.status}</p>
             )}
             <h3 class="mt-3 font-display text-3xl">{course.title}</h3>
             {course.description?.trim() && (
-              <p class="mt-3 text-sm leading-7 text-[#49273C]">{course.description}</p>
+              <p class="mt-3 text-sm leading-7 text-mar-plum">{course.description}</p>
             )}
             {(course.audience?.trim() || course.duration?.trim()) && (
-              <dl class="mt-6 grid gap-4 border-y border-[#292F3F]/10 py-5 sm:grid-cols-2">
+              <dl class="mt-6 grid gap-4 border-y border-mar-ink/10 py-5 sm:grid-cols-2">
                 {course.audience?.trim() && (
                   <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-[#49273C]">A chi è rivolto</dt>
-                    <dd class="mt-2 text-sm leading-6 text-[#49273C]">{course.audience}</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-mar-plum">A chi è rivolto</dt>
+                    <dd class="mt-2 text-sm leading-6 text-mar-plum">{course.audience}</dd>
                   </div>
                 )}
                 {course.duration?.trim() && (
                   <div>
-                    <dt class="text-xs font-semibold uppercase tracking-wide text-[#49273C]">Durata</dt>
-                    <dd class="mt-2 text-sm leading-6 text-[#49273C]">{course.duration}</dd>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-mar-plum">Durata</dt>
+                    <dd class="mt-2 text-sm leading-6 text-mar-plum">{course.duration}</dd>
                   </div>
                 )}
               </dl>
@@ -64,18 +64,18 @@ const courses = await getCourses();
                 <h4 class="mt-5 text-sm font-semibold">Programma indicativo</h4>
                 <ul class="mt-3 space-y-2">
               {course.programme.filter((topic) => topic.trim()).map((topic) => (
-                <li class="flex gap-2 text-sm leading-6 text-[#49273C]">
-                  <span class="text-[#AF5A72]" aria-hidden="true">·</span><span>{topic}</span>
+                <li class="flex gap-2 text-sm leading-6 text-mar-plum">
+                  <span class="text-mar-rose-deep" aria-hidden="true">·</span><span>{topic}</span>
                 </li>
               ))}
                 </ul>
               </>
             )}
             {course.kit?.trim() && (
-              <p class="mt-5 text-xs leading-6 text-[#49273C]"><strong>Kit e materiali:</strong> {course.kit}</p>
+              <p class="mt-5 text-xs leading-6 text-mar-plum"><strong>Kit e materiali:</strong> {course.kit}</p>
             )}
             <a
-              class="mt-6 inline-flex rounded-full border border-[#292F3F]/20 px-5 py-3 text-sm font-semibold transition-colors hover:bg-[#EFE9E8]"
+              class="mt-6 inline-flex rounded-full border border-mar-ink/20 px-5 py-3 text-sm font-semibold transition-colors hover:bg-mar-stone"
               href={`/contatti?corso=${course.slug}`}
             >
               Chiedi programma e disponibilità
@@ -90,9 +90,9 @@ const courses = await getCourses();
   <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32" aria-labelledby="certificates-title">
     <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-center">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#AF5A72]">Attestati</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-mar-rose-deep">Attestati</p>
         <h2 id="certificates-title" class="mt-3 font-display text-4xl">Un ricordo del tuo percorso.</h2>
-        <p class="mt-4 text-sm leading-7 text-[#49273C]">
+        <p class="mt-4 text-sm leading-7 text-mar-plum">
           Gli attestati e i dettagli di rilascio sono specificati nella scheda di ciascun corso, prima dell'iscrizione.
         </p>
       </div>

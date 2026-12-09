@@ -5,7 +5,12 @@
   --font-sans: "Plus Jakarta Sans", Inter, sans-serif;
   --color-mar-ink: #292f3f;
   --color-mar-plum: #49273c;
+  /* Rosa pieno: sfondi di bottoni e decorazioni (bianco su rosa ≈ 4,7:1). */
   --color-mar-rose: #af5a72;
+  /* Rosa scuro: per il TESTO su fondo chiaro (≈ 5,7:1 su mar-stone, AA anche per testo piccolo). */
+  --color-mar-rose-deep: #8f4259;
+  /* Sfondo pagina; mar-stone resta per fasce alternate e card. */
+  --color-mar-ivory: #f9f5f1;
   --color-mar-blue: #b7c3db;
   --color-mar-pink: #f9d6e3;
   --color-mar-stone: #efe9e8;
@@ -76,8 +81,7 @@ main p[class*="tracking-[0.22em]"] {
   animation: ken-burns 20s ease-out both;
 }
 
-main a.group,
-main article {
+.card {
   border: 1px solid rgb(175 90 114 / 18%);
   box-shadow: 0 12px 40px rgb(73 39 60 / 5%);
   transition:
@@ -86,20 +90,17 @@ main article {
     border-color 500ms ease;
 }
 
-main a.group:hover,
-main article:hover {
+.card:hover {
   transform: translateY(-4px);
   border-color: rgb(175 90 114 / 36%);
   box-shadow: 0 20px 50px rgb(73 39 60 / 10%);
 }
 
-main a.group img.object-cover,
-main article img.object-cover {
+.card img.object-cover {
   transition: transform 700ms ease;
 }
 
-main a.group:hover img.object-cover,
-main article:hover img.object-cover {
+.card:hover img.object-cover {
   transform: scale(1.05);
 }
 
@@ -175,17 +176,19 @@ main textarea {
     transition: none;
   }
 
-  main a.group,
-  main article,
+  .card,
   main a.rounded-full,
   main button.rounded-full {
     transition: none;
   }
 
-  main a.group:hover,
-  main article:hover,
+  .card:hover,
   main a.rounded-full:hover,
   main button.rounded-full:hover {
+    transform: none;
+  }
+
+  .card:hover img.object-cover {
     transform: none;
   }
 }

@@ -20,9 +20,9 @@ const labelFor = (item: (typeof gallery)[number]) =>
   description="Foto e video dei risultati dei trattamenti MAR STUDIO a Imola: dermopigmentazione, laminazione, lentiggini, piercing e gemme dentali."
 >
   <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
-    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#AF5A72]">Galleria risultati</p>
+    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-mar-rose-deep">Galleria risultati</p>
     <h1 class="mt-3 font-display text-5xl sm:text-6xl"><em class="font-normal">Prima e dopo.</em></h1>
-    <p class="mt-5 max-w-2xl text-base leading-8 text-[#49273C]">
+    <p class="mt-5 max-w-2xl text-base leading-8 text-mar-plum">
       Ogni risultato è personale: fotografie e video sono pubblicati con il consenso delle persone ritratte.
     </p>
 
@@ -31,7 +31,7 @@ const labelFor = (item: (typeof gallery)[number]) =>
         {filters.length > 1 && (
           <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtra i risultati per trattamento">
             <button
-              class="rounded-full bg-[#292F3F] px-4 py-2.5 text-xs font-semibold text-white"
+              class="rounded-full bg-mar-ink px-4 py-2.5 text-xs font-semibold text-white"
               type="button"
               data-gallery-filter="all"
               aria-pressed="true"
@@ -40,7 +40,7 @@ const labelFor = (item: (typeof gallery)[number]) =>
             </button>
             {filters.map((service) => (
               <button
-                class="rounded-full border border-[#AF5A72]/25 px-4 py-2.5 text-xs font-semibold text-[#49273C] transition-colors hover:bg-[#EFE9E8]"
+                class="rounded-full border border-mar-rose/25 px-4 py-2.5 text-xs font-semibold text-mar-plum transition-colors hover:bg-mar-stone"
                 type="button"
                 data-gallery-filter={service.slug}
                 aria-pressed="false"
@@ -53,10 +53,10 @@ const labelFor = (item: (typeof gallery)[number]) =>
 
         <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-gallery-grid>
           {gallery.map((item) => (
-            <article class="overflow-hidden rounded-3xl bg-white/70" data-gallery-category={item.category}>
+            <article class="card overflow-hidden rounded-3xl bg-white/70" data-gallery-category={item.category}>
               {item.format === "video" ? (
                 <video
-                  class="aspect-[1.2] w-full bg-[#EFE9E8] object-cover"
+                  class="aspect-[1.2] w-full bg-mar-stone object-cover"
                   controls
                   playsinline
                   preload="none"
@@ -89,7 +89,7 @@ const labelFor = (item: (typeof gallery)[number]) =>
               {(item.title?.trim() || item.description?.trim()) && (
                 <div class="p-5">
                   {item.title?.trim() && <h2 class="font-display text-2xl">{item.title}</h2>}
-                  {item.description?.trim() && <p class="mt-2 text-xs leading-5 text-[#49273C]">{item.description}</p>}
+                  {item.description?.trim() && <p class="mt-2 text-xs leading-5 text-mar-plum">{item.description}</p>}
                 </div>
               )}
             </article>
@@ -99,12 +99,12 @@ const labelFor = (item: (typeof gallery)[number]) =>
     ) : (
       <div class="mt-10 max-w-3xl rounded-3xl bg-white/70 p-7 sm:p-9">
         <h2 class="font-display text-2xl">La galleria è in preparazione.</h2>
-        <p class="mt-3 text-sm leading-7 text-[#49273C]">
+        <p class="mt-3 text-sm leading-7 text-mar-plum">
           Sto selezionando i lavori da pubblicare. Nel frattempo puoi vedere i risultati più recenti su Instagram.
         </p>
         {site.social.instagramUrl && (
           <a
-            class="mt-6 inline-flex rounded-full bg-[#292F3F] px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#49273C]"
+            class="mt-6 inline-flex rounded-full bg-mar-ink px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-mar-plum"
             href={site.social.instagramUrl}
             target="_blank"
             rel="noreferrer"
@@ -134,11 +134,11 @@ const labelFor = (item: (typeof gallery)[number]) =>
       filterButtons.forEach((filterButton) => {
         const selected = filterButton === button;
         filterButton.setAttribute("aria-pressed", String(selected));
-        filterButton.classList.toggle("bg-[#292F3F]", selected);
+        filterButton.classList.toggle("bg-mar-ink", selected);
         filterButton.classList.toggle("text-white", selected);
         filterButton.classList.toggle("border", !selected);
-        filterButton.classList.toggle("border-[#AF5A72]/25", !selected);
-        filterButton.classList.toggle("text-[#49273C]", !selected);
+        filterButton.classList.toggle("border-mar-rose/25", !selected);
+        filterButton.classList.toggle("text-mar-plum", !selected);
       });
 
       galleryCards.forEach((card) => {

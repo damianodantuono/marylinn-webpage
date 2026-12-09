@@ -7,6 +7,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isHome = currentPath === "/";
 const isCurrent = (href: string) =>
   href === "/" ? currentPath === "/" : currentPath === href || currentPath.startsWith(`${href}/`);
+// Stati hover/attivo basati su currentColor: leggibili sia sulla hero scura sia sulla barra chiara.
+const navLinkClass =
+  "rounded-full px-3.5 py-2 text-[0.78rem] font-medium text-current transition-colors duration-200 hover:bg-current/10 aria-[current]:bg-current/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mar-rose";
 ---
 
 <header
@@ -14,12 +17,12 @@ const isCurrent = (href: string) =>
     "z-40 w-full border-b transition-[background-color,border-color,color,backdrop-filter] duration-500",
     isHome
       ? "absolute inset-x-0 top-0 border-transparent bg-transparent text-white"
-      : "sticky top-0 border-[#AF5A72]/15 bg-[#EFE9E8]/90 text-[#292F3F] backdrop-blur-xl",
+      : "sticky top-0 border-mar-rose/15 bg-mar-ivory/90 text-mar-ink backdrop-blur-xl",
   ]}
   data-home-header={isHome ? "true" : undefined}
 >
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:py-4">
-    <a class="shrink-0 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#AF5A72]" href="/" aria-label={`${site.brand.displayName}, home`}>
+    <a class="shrink-0 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mar-rose" href="/" aria-label={`${site.brand.displayName}, home`}>
       <img
         class:list={["w-28 sm:w-32", !isHome && "hidden"]}
         src="/images/brand/logo-light.png"
@@ -39,55 +42,56 @@ const isCurrent = (href: string) =>
       class="navigation-pill hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1.5 backdrop-blur-xl lg:flex"
       aria-label="Navigazione principale"
     >
-      {site.navigation.filter((item) => item.href !== "/trattamenti").map((item) => (
-        <a
-          class:list={[
-            "rounded-full px-3.5 py-2 text-[0.78rem] font-medium transition-colors duration-200 hover:bg-white/15 hover:text-[#AF5A72] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AF5A72]",
-            isCurrent(item.href)
-              ? "bg-white/15 text-[#AF5A72]"
-              : "text-current",
-          ]}
-          href={item.href}
-          aria-current={isCurrent(item.href) ? "page" : undefined}
-        >
-          {item.label.trim()}
-        </a>
-      ))}
-      <details class="treatment-menu group relative">
-        <summary
-          class:list={[
-            "flex cursor-pointer list-none items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.78rem] font-medium transition-colors duration-200 hover:bg-white/15 hover:text-[#AF5A72] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AF5A72]",
-            currentPath.startsWith("/trattamenti") ? "bg-white/15 text-[#AF5A72]" : "text-current",
-          ]}
-        >
-          Trattamenti
-          <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </summary>
-        <div class="absolute right-0 top-full z-50 mt-3 min-w-60 rounded-2xl border border-[#292F3F]/[0.08] bg-white/95 p-2 text-[#292F3F] shadow-[0_20px_60px_-20px_rgba(41,47,63,0.28)] backdrop-blur-xl">
-          <p class="px-3 pb-1 pt-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#AF5A72]">
-            I nostri trattamenti
-          </p>
-          {treatments.map((service) => (
-            <a
-              class:list={[
-                "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-[#EFE9E8] hover:text-[#AF5A72]",
-                isCurrent(`/trattamenti/${service.slug}`) ? "bg-[#EFE9E8] text-[#AF5A72]" : "text-[#49273C]",
-              ]}
-              href={`/trattamenti/${service.slug}`}
-              aria-current={currentPath === `/trattamenti/${service.slug}` ? "page" : undefined}
+      {site.navigation.map((item) =>
+        item.href === "/trattamenti" ? (
+          <details class="treatment-menu group relative">
+            <summary
+              class:list={[navLinkClass, "flex cursor-pointer list-none items-center gap-1.5"]}
+              aria-current={currentPath.startsWith("/trattamenti") ? "true" : undefined}
             >
-              {service.navLabel?.trim() || service.name}
-              <span aria-hidden="true" class="text-[#AF5A72]/60">↗</span>
-            </a>
-          ))}
-        </div>
-      </details>
+              {item.label.trim()}
+              <svg class="h-3.5 w-3.5 transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <div class="absolute right-0 top-full z-50 mt-3 min-w-60 rounded-2xl border border-mar-ink/[0.08] bg-white/95 p-2 text-mar-ink shadow-[0_20px_60px_-20px_rgba(41,47,63,0.28)] backdrop-blur-xl">
+              <p class="px-3 pb-1 pt-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-mar-rose-deep">
+                I nostri trattamenti
+              </p>
+              <a
+                class="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-mar-plum transition-colors hover:bg-mar-stone hover:text-mar-rose-deep aria-[current=page]:bg-mar-stone aria-[current=page]:text-mar-rose-deep"
+                href="/trattamenti"
+                aria-current={currentPath === "/trattamenti" ? "page" : undefined}
+              >
+                Tutti i trattamenti
+                <span aria-hidden="true" class="text-mar-rose/60">→</span>
+              </a>
+              {treatments.map((service) => (
+                <a
+                  class="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-mar-plum transition-colors hover:bg-mar-stone hover:text-mar-rose-deep aria-[current=page]:bg-mar-stone aria-[current=page]:text-mar-rose-deep"
+                  href={`/trattamenti/${service.slug}`}
+                  aria-current={currentPath === `/trattamenti/${service.slug}` ? "page" : undefined}
+                >
+                  {service.navLabel?.trim() || service.name}
+                  <span aria-hidden="true" class="text-mar-rose/60">↗</span>
+                </a>
+              ))}
+            </div>
+          </details>
+        ) : (
+          <a
+            class:list={[navLinkClass]}
+            href={item.href}
+            aria-current={isCurrent(item.href) ? "page" : undefined}
+          >
+            {item.label.trim()}
+          </a>
+        ),
+      )}
     </nav>
 
     <a
-      class="hidden shrink-0 items-center gap-2 rounded-full bg-[#AF5A72] px-5 py-3 text-xs font-semibold tracking-wide text-white shadow-[0_8px_24px_rgba(175,90,114,0.2)] transition-all hover:-translate-y-0.5 hover:bg-[#49273C] hover:shadow-[0_12px_28px_rgba(73,39,60,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AF5A72] lg:inline-flex"
+      class="hidden shrink-0 items-center gap-2 rounded-full bg-mar-rose px-5 py-3 text-xs font-semibold tracking-wide text-white shadow-[0_8px_24px_rgba(175,90,114,0.2)] transition-all hover:-translate-y-0.5 hover:bg-mar-plum hover:shadow-[0_12px_28px_rgba(73,39,60,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mar-rose lg:inline-flex"
       href="/contatti"
     >
       Prenota una consulenza
@@ -97,21 +101,21 @@ const isCurrent = (href: string) =>
     </a>
 
     <details class="mobile-menu relative lg:hidden">
-      <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-current/20 bg-white/10 px-4 py-2.5 text-sm font-medium backdrop-blur-xl transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AF5A72]">
+      <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-current/20 bg-white/10 px-4 py-2.5 text-sm font-medium backdrop-blur-xl transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mar-rose">
         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
         </svg>
         Menu
       </summary>
       <nav
-        class="absolute right-0 top-full z-50 mt-3 flex max-h-[min(75vh,34rem)] min-w-[min(19rem,calc(100vw-2.5rem))] flex-col overflow-y-auto rounded-3xl border border-[#292F3F]/[0.08] bg-white/95 p-3 text-[#292F3F] shadow-[0_24px_70px_-24px_rgba(41,47,63,0.35)] backdrop-blur-xl"
+        class="absolute right-0 top-full z-50 mt-3 flex max-h-[min(75vh,34rem)] min-w-[min(19rem,calc(100vw-2.5rem))] flex-col overflow-y-auto rounded-3xl border border-mar-ink/[0.08] bg-white/95 p-3 text-mar-ink shadow-[0_24px_70px_-24px_rgba(41,47,63,0.35)] backdrop-blur-xl"
         aria-label="Navigazione mobile"
       >
         {site.navigation.map((item) => (
           <a
             class:list={[
-              "rounded-2xl px-4 py-3 text-sm font-medium transition-colors hover:bg-[#EFE9E8]",
-              isCurrent(item.href) ? "bg-[#EFE9E8] text-[#AF5A72]" : "text-[#49273C]",
+              "rounded-2xl px-4 py-3 text-sm font-medium transition-colors hover:bg-mar-stone",
+              isCurrent(item.href) ? "bg-mar-stone text-mar-rose-deep" : "text-mar-plum",
             ]}
             href={item.href}
             aria-current={isCurrent(item.href) ? "page" : undefined}
@@ -119,15 +123,15 @@ const isCurrent = (href: string) =>
             {item.label.trim()}
           </a>
         ))}
-        <div class="mx-3 my-2 border-t border-[#292F3F]/10"></div>
-        <p class="px-4 pb-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-[#AF5A72]">
+        <div class="mx-3 my-2 border-t border-mar-ink/10"></div>
+        <p class="px-4 pb-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-mar-rose-deep">
           Trattamenti
         </p>
         {treatments.map((service) => (
           <a
             class:list={[
-              "rounded-2xl px-4 py-2.5 text-sm transition-colors hover:bg-[#EFE9E8]",
-              isCurrent(`/trattamenti/${service.slug}`) ? "text-[#AF5A72]" : "text-[#49273C]/75",
+              "rounded-2xl px-4 py-2.5 text-sm transition-colors hover:bg-mar-stone",
+              isCurrent(`/trattamenti/${service.slug}`) ? "text-mar-rose-deep" : "text-mar-plum",
             ]}
             href={`/trattamenti/${service.slug}`}
             aria-current={currentPath === `/trattamenti/${service.slug}` ? "page" : undefined}
@@ -136,7 +140,7 @@ const isCurrent = (href: string) =>
           </a>
         ))}
         <a
-          class="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-[#AF5A72] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#49273C]"
+          class="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-mar-rose px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-mar-plum"
           href="/contatti"
         >
           Prenota una consulenza
@@ -155,6 +159,27 @@ const isCurrent = (href: string) =>
 </style>
 
 <script>
+  // Chiude dropdown e menu mobile con Esc, click fuori o click su un link.
+  const menus = document.querySelectorAll<HTMLDetailsElement>("details.treatment-menu, details.mobile-menu");
+
+  document.addEventListener("click", (event) => {
+    menus.forEach((menu) => {
+      if (!menu.open) return;
+      const target = event.target as HTMLElement;
+      const clickedLink = Boolean(target.closest?.("a")) && menu.contains(target);
+      if (!menu.contains(target) || clickedLink) menu.removeAttribute("open");
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    menus.forEach((menu) => {
+      if (!menu.open) return;
+      menu.removeAttribute("open");
+      menu.querySelector<HTMLElement>("summary")?.focus();
+    });
+  });
+
   const homeHeader = document.querySelector<HTMLElement>("[data-home-header]");
 
   if (homeHeader) {

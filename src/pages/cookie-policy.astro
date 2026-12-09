@@ -1,0 +1,51 @@
+---
+import LegalLayout from "@/layouts/LegalLayout.astro";
+import { getStudio } from "@/lib/content";
+
+const site = await getStudio();
+---
+
+<!--
+  BOZZA: testo generico. Va verificato da un consulente prima della pubblicazione definitiva
+  e aggiornato se in futuro si aggiungono strumenti di analisi, pixel o altri servizi di terzi.
+-->
+<LegalLayout
+  title="Cookie policy"
+  description="Informazioni sui cookie e sulle tecnologie simili utilizzate dal sito di MAR STUDIO by Marylin Casà."
+  updated="dicembre 2026"
+>
+  <p>
+    Questo sito è pensato per rispettare la tua privacy: <strong>non utilizza cookie di profilazione né strumenti di analisi
+    o pubblicità</strong>, e non mostra banner di consenso perché non ne ha bisogno.
+  </p>
+
+  <h2>Cosa usa il sito</h2>
+  <ul>
+    <li>
+      <strong>Cookie tecnici</strong>: il sito non ne imposta di propri. Eventuali dati tecnici strettamente necessari al
+      funzionamento (es. log del server) sono descritti nella <a href="/privacy-policy">Privacy policy</a>.
+    </li>
+    <li>
+      <strong>Font</strong>: i caratteri tipografici sono ospitati sul sito stesso; il tuo browser non contatta Google per caricarli.
+    </li>
+  </ul>
+
+  <h2>Servizi di terzi caricati solo su richiesta</h2>
+  <ul>
+    <li>
+      <strong>Google Maps</strong>: la mappa si carica soltanto quando premi "Mostra la mappa". Da quel momento Google può
+      trattare dati di navigazione e impostare propri cookie, secondo la <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">sua informativa</a>.
+      Se non premi il pulsante, nessun dato viene inviato a Google. In alternativa usa il link "Apri su Google Maps".
+    </li>
+    <li>
+      <strong>Instagram, WhatsApp</strong>: i link portano a servizi esterni (Meta) soltanto se li apri; il sito non incorpora
+      loro contenuti né plugin.
+    </li>
+  </ul>
+
+  <h2>Come gestire i cookie dal browser</h2>
+  <p>
+    Puoi cancellare o bloccare i cookie dalle impostazioni del tuo browser. Per domande sul trattamento dei dati scrivi a
+    <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+  </p>
+</LegalLayout>

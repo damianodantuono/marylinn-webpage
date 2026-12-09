@@ -1,4 +1,5 @@
 ---
+import MapEmbed from "@/components/MapEmbed.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getCourses, getStudio, getTreatments, getWhatsAppUrl, hasValidFormKey } from "@/lib/content";
 
@@ -47,13 +48,7 @@ const whatsappUrl = getWhatsAppUrl(
           Apri su Google Maps
         </a>
       </div>
-      <iframe
-        class="h-72 w-full rounded-2xl border-0 bg-mar-stone sm:h-96"
-        src={site.social.mapsEmbedUrl}
-        title="Mappa per cercare MAR STUDIO by Marylin Casà"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-      ></iframe>
+      <MapEmbed src={site.social.mapsEmbedUrl} title="Mappa per cercare MAR STUDIO by Marylin Casà" class="h-72 sm:h-96" />
     </div>
   </section>
 

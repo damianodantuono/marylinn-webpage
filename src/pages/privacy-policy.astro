@@ -1,0 +1,81 @@
+---
+import LegalLayout from "@/layouts/LegalLayout.astro";
+import { getStudio } from "@/lib/content";
+
+const site = await getStudio();
+const { address } = site.contact;
+const fullAddress = [address.street, address.postalCode, address.locality, address.province]
+  .filter(Boolean)
+  .join(", ");
+const vat = site.contact.vatNumber?.trim();
+---
+
+<!--
+  BOZZA: testo informativo generico preparato per il sito. Prima della pubblicazione definitiva
+  va verificato da un consulente (privacy/legale) e confermato dalla titolare.
+-->
+<LegalLayout
+  title="Privacy policy"
+  description="Informativa sul trattamento dei dati personali di MAR STUDIO by Marylin Casà (art. 13 GDPR)."
+  updated="dicembre 2026"
+>
+  <p>
+    Questa informativa spiega come vengono trattati i dati personali di chi visita il sito e di chi invia una richiesta
+    di contatto, ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR).
+  </p>
+
+  <h2>Titolare del trattamento</h2>
+  <p>
+    <strong>{site.brand.owner}</strong> — {site.brand.displayName}{fullAddress && <>, {fullAddress}</>}{vat && <>, P.IVA {vat}</>}.<br />
+    Email: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+    {site.contact.phoneDisplay && <> · Telefono: {site.contact.phoneDisplay}</>}
+  </p>
+
+  <h2>Quali dati raccogliamo e perché</h2>
+  <ul>
+    <li>
+      <strong>Modulo di contatto</strong> (se presente): nome, email, telefono, servizio di interesse e messaggio. Sono usati
+      esclusivamente per rispondere alla tua richiesta. Base giuridica: misure precontrattuali richieste dall'interessato
+      e, per il consenso che ti chiediamo di spuntare, art. 6 par. 1 lett. a) e b) GDPR.
+    </li>
+    <li>
+      <strong>WhatsApp, telefono, email</strong>: se ci contatti con questi canali, trattiamo i dati che ci comunichi (numero,
+      nome, contenuto del messaggio) solo per risponderti e gestire l'appuntamento.
+    </li>
+    <li>
+      <strong>Dati tecnici di navigazione</strong>: come ogni sito, il server che lo ospita registra dati tecnici (indirizzo IP,
+      data e ora, pagina richiesta) per garantire sicurezza e funzionamento. Non li usiamo per profilarti.
+    </li>
+  </ul>
+  <p>Non vengono raccolti dati particolari (art. 9 GDPR) tramite il sito: ti chiediamo di non inserirli nel messaggio.</p>
+
+  <h2>Destinatari e servizi di terzi</h2>
+  <ul>
+    <li><strong>Cloudflare</strong>: infrastruttura che ospita e distribuisce il sito.</li>
+    <li><strong>Web3Forms</strong>: servizio che inoltra alla titolare, via email, i dati inviati con il modulo di contatto.</li>
+    <li><strong>Google Maps</strong>: la mappa viene caricata solo se premi "Mostra la mappa" (vedi <a href="/cookie-policy">Cookie policy</a>).</li>
+    <li><strong>WhatsApp (Meta) e Instagram (Meta)</strong>: se scegli di contattarci o seguirci tramite questi servizi, valgono le rispettive informative.</li>
+  </ul>
+  <p>
+    Alcuni di questi fornitori possono trattare dati fuori dallo Spazio Economico Europeo, con le garanzie previste dal GDPR
+    (es. clausole contrattuali standard o decisioni di adeguatezza).
+  </p>
+
+  <h2>Per quanto tempo conserviamo i dati</h2>
+  <p>
+    Conserviamo i dati delle richieste per il tempo necessario a rispondere e a gestire l'eventuale appuntamento, e
+    comunque non oltre quanto richiesto da obblighi di legge. I dati tecnici di navigazione sono conservati dal fornitore di
+    hosting per il tempo strettamente necessario alla sicurezza del servizio.
+  </p>
+
+  <h2>I tuoi diritti</h2>
+  <p>
+    Puoi chiedere in ogni momento l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione, la portabilità
+    e opporti al trattamento (artt. 15-22 GDPR), scrivendo a <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+    Se ritieni che il trattamento violi la normativa, puoi proporre reclamo al
+    <a href="https://www.garanteprivacy.it" target="_blank" rel="noreferrer">Garante per la protezione dei dati personali</a>.
+  </p>
+
+  <h2>Modifiche</h2>
+  <p>Questa informativa può essere aggiornata: la data in alto indica l'ultima revisione.</p>
+</LegalLayout>

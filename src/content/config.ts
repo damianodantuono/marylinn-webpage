@@ -20,6 +20,7 @@ const studio = defineCollection({
       whatsappNumber: z.string(),
       phoneDisplay: z.string(),
       email: z.string(),
+      vatNumber: z.string().nullish(),
       address: z.object({
         street: z.string(),
         postalCode: z.string(),

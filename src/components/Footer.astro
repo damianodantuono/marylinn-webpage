@@ -62,7 +62,11 @@ const whatsappUrl = getWhatsAppUrl(site);
   </div>
   <div class="border-t border-white/10">
     <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 pb-24 pt-5 text-xs text-white/45 sm:pb-5 sm:px-8 sm:flex-row sm:items-center sm:justify-between">
-      <p>© {new Date().getFullYear()} {site.brand.displayName}. Tutti i diritti riservati.</p>
+      <p>
+        © {new Date().getFullYear()} {site.brand.displayName}.
+        {site.contact.vatNumber?.trim() && <> P.IVA {site.contact.vatNumber.trim()}.</>}
+        Tutti i diritti riservati.
+      </p>
       {site.contact.email && <p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>}
     </div>
   </div>

@@ -28,6 +28,7 @@ content:
           - { name: whatsappNumber, label: Numero WhatsApp internazionale, type: string }
           - { name: phoneDisplay, label: Telefono visualizzato, type: string }
           - { name: email, label: Email, type: string }
+          - { name: vatNumber, label: Partita IVA, type: string, description: "Mostrata nel piè di pagina e nelle pagine Privacy/Cookie solo se compilata." }
           - name: address
             label: Indirizzo
             type: object

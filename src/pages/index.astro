@@ -1,6 +1,7 @@
 ---
 import AnimatedStats from "@/components/AnimatedStats.astro";
 import CtaConversionBlock from "@/components/CtaConversionBlock.astro";
+import MapEmbed from "@/components/MapEmbed.astro";
 import TreatmentCard from "@/components/TreatmentCard.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getPublishedGallery, getReviews, getStudio, getTreatments } from "@/lib/content";
@@ -210,13 +211,7 @@ const heroTitleLead = heroTitleWords.join(" ");
           Apri su Google Maps <span class="ml-2" aria-hidden="true">↗</span>
         </a>
       </div>
-      <iframe
-        class="h-64 w-full rounded-2xl border-0 bg-mar-stone sm:h-80"
-        src={site.social.mapsEmbedUrl}
-        title="Mappa per cercare MAR STUDIO by Marylin Casà"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-      ></iframe>
+      <MapEmbed src={site.social.mapsEmbedUrl} title="Mappa per cercare MAR STUDIO by Marylin Casà" class="h-64 sm:h-80" />
     </div>
   </section>
 

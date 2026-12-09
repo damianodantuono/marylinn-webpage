@@ -1,0 +1,56 @@
+---
+type Props = {
+  /** URL dell'embed Google Maps (caricato solo dopo il click). */
+  src: string;
+  title: string;
+  /** Classi per dimensioni/arrotondamento del riquadro. */
+  class?: string;
+};
+
+const { src, title, class: className = "h-64 sm:h-80" } = Astro.props;
+---
+
+<!--
+  La mappa Google NON viene caricata finché la persona non la richiede: così la pagina
+  non contatta Google (né imposta cookie) senza un'azione esplicita.
+-->
+<div
+  class:list={["relative overflow-hidden rounded-2xl bg-mar-stone", className]}
+  data-map-embed
+  data-src={src}
+  data-title={title}
+>
+  <div class="flex h-full flex-col items-center justify-center gap-4 bg-[radial-gradient(ellipse_at_50%_30%,#F9D6E3_0%,transparent_60%)] p-6 text-center" data-map-placeholder>
+    <svg class="h-8 w-8 text-mar-rose" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11Z" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+    <button
+      class="rounded-full bg-mar-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-mar-plum"
+      type="button"
+      data-map-load
+    >
+      Mostra la mappa
+    </button>
+    <p class="max-w-xs text-xs leading-5 text-mar-plum">
+      Caricando la mappa i tuoi dati vengono trattati anche da Google.
+      <a class="underline decoration-mar-rose underline-offset-4" href="/cookie-policy">Cookie policy</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>("[data-map-load]");
+    const container = button?.closest<HTMLElement>("[data-map-embed]");
+    if (!container) return;
+
+    const iframe = document.createElement("iframe");
+    iframe.className = "h-full w-full border-0";
+    iframe.src = container.dataset.src ?? "";
+    iframe.title = container.dataset.title ?? "Mappa";
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    container.replaceChildren(iframe);
+  });
+</script>

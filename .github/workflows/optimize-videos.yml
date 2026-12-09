@@ -15,6 +15,11 @@ on:
 permissions:
   contents: write
 
+# Condiviso con optimize-images.yml: entrambi committano su main, quindi vanno in serie.
+concurrency:
+  group: optimize-uploads
+  cancel-in-progress: false
+
 jobs:
   optimize:
     runs-on: ubuntu-latest
@@ -116,4 +121,5 @@ jobs:
             exit 0
           fi
           git commit -m "Optimize uploaded videos"
+          git pull --rebase origin main
           git push origin HEAD:main
